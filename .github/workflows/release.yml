@@ -3,6 +3,7 @@ name: Build e Release
 on:
   push:
     tags: ["v*"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
