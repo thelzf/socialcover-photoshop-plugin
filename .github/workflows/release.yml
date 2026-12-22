@@ -1,0 +1,90 @@
+name: Build e Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar pacote
+        run: bash build/build.sh
+      - name: Gerar instalador .pkg
+        run: bash installer/macos/build-pkg.sh
+      - name: Testar instalador com Photoshop simulado
+        run: |
+          T="$RUNNER_TEMP/fake"; V=$(cat VERSION)
+          for n in "CS6:13.0.6" "CC 2019:20.0.1" "2025:26.2.0"; do
+            name="Adobe Photoshop ${n%%:*}"; mkdir -p "$T/apps/$name/$name.app/Contents" "$T/apps/$name/Presets/Scripts"
+            /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string ${n#*:}" "$T/apps/$name/$name.app/Contents/Info.plist"
+          done
+          export SC_APPS_DIR="$T/apps" SC_TARGET_HOME="$T/home" SC_SKIP_DEFAULTS=1
+          bash "dist/SocialCover-$V/install.sh"
+          test -f "$T/apps/Adobe Photoshop CS6/Presets/Scripts/Social-Cover.jsx"
+          test -f "$T/home/Library/Application Support/Adobe/CEP/extensions/com.socialcover.panel/CSXS/manifest.xml"
+          bash "dist/SocialCover-$V/install.sh" --uninstall
+          test ! -e "$T/apps/Adobe Photoshop 2025/Presets/Scripts/Social-Cover.jsx"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/*.pkg
+            dist/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-folder
+          path: dist/
+
+  windows:
+    needs: macos
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-folder
+          path: dist
+      - name: Verificar sintaxe do install.ps1
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\installer\windows\install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors; exit 1 }
+      - name: Instalar Inno Setup
+        shell: pwsh
+        run: |
+          # Precisa do Inno Setup 6.3+ (sintaxe x64compatible)
+          choco upgrade innosetup -y --no-progress
+      - name: Gerar instalador .exe
+        shell: pwsh
+        run: |
+          $v = (Get-Content VERSION).Trim()
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" "/DSourceDir=$PWD\dist\SocialCover-$v" installer\windows\SocialCover.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.exe
+            out/*.pkg
+            out/*.zip
+          generate_release_notes: true

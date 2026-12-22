@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Social-Cover</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Tela inicial: lista de formatos -->
+    <section id="view-home" class="view active">
+      <header class="brand">
+        <div class="logo">S</div>
+        <div class="brand-text">
+          <h1>Social-<span>Cover</span></h1>
+          <p>Crie capas e artes para redes sociais com o tamanho certo!</p>
+        </div>
+        <button class="icon-btn" id="btn-options" title="Op&ccedil;&otilde;es avan&ccedil;adas">&#9881;</button>
+      </header>
+      <div class="tabs">
+        <button class="tab active" data-tab="main">Principais</button>
+        <button class="tab" data-tab="all">Todos os formatos</button>
+      </div>
+      <ul class="preset-list" id="preset-list"></ul>
+      <div class="footer">
+        <button class="btn primary" id="btn-create-home">&#9889; Criar Arte</button>
+      </div>
+    </section>
+
+    <!-- Detalhe do formato -->
+    <section id="view-detail" class="view">
+      <div class="topbar"><button class="link-btn" data-back>&lsaquo; Voltar</button></div>
+      <div class="detail-head">
+        <div class="badge big" id="d-badge"></div>
+        <div>
+          <h2 id="d-name"></h2>
+          <p class="muted" id="d-size"></p>
+        </div>
+      </div>
+      <div class="preview-wrap">
+        <div class="preview" id="d-preview">
+          <div class="safe" id="d-safe"></div>
+          <div class="preview-text">
+            <strong>SUA ARTE <em>AQUI</em></strong>
+            <small>CAPAS PROFISSIONAIS</small>
+          </div>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><span class="ico">&#10003;</span>Tamanho da tela ser&aacute; ajustado automaticamente para a arte selecionada.</li>
+        <li><span class="ico">i</span><span id="d-area"></span></li>
+      </ul>
+      <div class="footer">
+        <button class="btn primary" id="btn-create-detail">&#10003; Criar Capa</button>
+      </div>
+    </section>
+
+    <!-- Tamanho personalizado -->
+    <section id="view-custom" class="view">
+      <div class="topbar"><button class="link-btn" data-back>&lsaquo; Voltar</button></div>
+      <div class="detail-head">
+        <div class="badge big dashed">&#8203;</div>
+        <h2>Tamanho Personalizado</h2>
+      </div>
+      <p class="muted">Digite o tamanho da sua arte:</p>
+      <div class="field">
+        <label for="c-w">Largura</label>
+        <div class="input-unit"><input id="c-w" type="number" min="1" max="300000" value="1920"><span>px</span></div>
+      </div>
+      <div class="field">
+        <label for="c-h">Altura</label>
+        <div class="input-unit"><input id="c-h" type="number" min="1" max="300000" value="1080"><span>px</span></div>
+      </div>
+      <div class="footer">
+        <button class="btn primary" id="btn-create-custom">&#9889; Criar Arte</button>
+      </div>
+    </section>
+
+    <!-- Opções avançadas -->
+    <section id="view-options" class="view">
+      <div class="topbar"><button class="link-btn" data-back>&lsaquo; Voltar</button></div>
+      <h2 class="section-title">Op&ccedil;&otilde;es Avan&ccedil;adas</h2>
+      <label class="switch-row">
+        <input type="checkbox" id="o-center"><span class="switch"></span>
+        Centralizar a arte <small class="muted">(guias no centro)</small>
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="o-margins"><span class="switch"></span>
+        Adicionar margens de seguran&ccedil;a
+        <span class="help" title="Cria guias marcando a &aacute;rea que aparece em todos os dispositivos (celular, computador, TV).">?</span>
+      </label>
+      <hr>
+      <div class="field">
+        <label for="o-mode">Formato de Sa&iacute;da</label>
+        <select id="o-mode">
+          <option value="RGB">RGB (padr&atilde;o)</option>
+          <option value="CMYK">CMYK</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="o-res">Resolu&ccedil;&atilde;o</label>
+        <select id="o-res">
+          <option value="72">72 ppi (telas)</option>
+          <option value="150">150 ppi</option>
+          <option value="300">300 ppi</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="o-fill">Fundo</label>
+        <select id="o-fill">
+          <option value="white">Branco</option>
+          <option value="transparent">Transparente</option>
+        </select>
+      </div>
+      <div class="footer">
+        <button class="btn" id="btn-reset">&#8635; Redefinir</button>
+      </div>
+    </section>
+
+    <!-- Sucesso -->
+    <section id="view-success" class="view">
+      <div class="success">
+        <div class="check">&#10003;</div>
+        <h2>Arte criada com sucesso!</h2>
+        <p class="muted">A tela foi ajustada para o formato:</p>
+      </div>
+      <div class="card">
+        <div class="badge big" id="s-badge"></div>
+        <div>
+          <h3 id="s-name"></h3>
+          <p class="muted" id="s-size"></p>
+        </div>
+      </div>
+      <button class="btn primary" id="btn-again">&#8635; Criar Outra</button>
+      <p class="tip"><strong>Dica:</strong> voc&ecirc; pode abrir o Social-Cover a qualquer momento em
+        <em>Janela &gt; Extens&otilde;es</em> ou <em>Arquivo &gt; Scripts</em>.</p>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="shared/presets.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
