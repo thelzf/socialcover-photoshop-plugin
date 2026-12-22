@@ -1,0 +1,8 @@
+#!/bin/bash
+# Roda como root ao final do instalador .pkg. Os arquivos do plugin vêm junto nesta pasta.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+/bin/bash "$HERE/install.sh" --payload "$HERE/payload" > /tmp/socialcover-install.log 2>&1
+code=$?
+cat /tmp/socialcover-install.log
+# 3 = Photoshop não encontrado: falha a instalação para o cliente ver o aviso.
+exit $code

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Social-Cover - painel CEP (Janela > Extensões > Social-Cover)
+  Photoshop CC 2014 (15.0) até as versões atuais.
+  No CS6 e no CC 2013 o plugin funciona pelo menu Arquivo > Scripts.
+-->
+<ExtensionManifest Version="5.0" ExtensionBundleId="com.socialcover" ExtensionBundleVersion="1.0.0"
+  ExtensionBundleName="Social-Cover" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="com.socialcover.panel" Version="1.0.0" />
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="PHXS" Version="[15.0,99.9]" />
+      <Host Name="PHSP" Version="[15.0,99.9]" />
+    </HostList>
+    <LocaleList>
+      <Locale Code="All" />
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="5.0" />
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.socialcover.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./host/host.jsx</ScriptPath>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Social-Cover</Menu>
+          <Geometry>
+            <Size><Height>620</Height><Width>380</Width></Size>
+            <MinSize><Height>420</Height><Width>300</Width></MinSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>
