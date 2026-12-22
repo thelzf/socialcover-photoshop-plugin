@@ -1,0 +1,7 @@
+@echo off
+chcp 65001 >nul
+title Social-Cover - Desinstalador
+cd /d "%~dp0"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" -Uninstall
+echo.
+pause
